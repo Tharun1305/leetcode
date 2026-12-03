@@ -14,27 +14,16 @@ class Solution {
                         long v=d[c][x][y];
                         if(v==0) continue;
                         for(int i=0;i<=9;++i) {
-                            if(x==0&&i!=0||x==1&&i==0&&p==0) continue;
-                            if(x==1&&i==0&&p>0||x==0&&i==0) {
-                                int nx=0;
-                                for(int j=0;j<=9;++j) {
-                                    if(y==0&&j!=0||y==1&&j==0&&p==0) continue;
-                                    if(y==1&&j==0&&p>0||y==0&&j==0) {
-                                        int t=i+j+c;
-                                        if(t%10==a[p]) nd[t/10][nx][0]+=v;
-                                    } else {
-                                        int t=i+j+c;
-                                        if(t%10==a[p]) nd[t/10][nx][1]+=v;
-                                    }
-                                }
-                            } else {
-                                for(int j=0;j<=9;++j) {
-                                    if(y==0&&j!=0||y==1&&j==0&&p==0) continue;
-                                    int t=i+j+c;
-                                    if(t%10!=a[p]) continue;
-                                    int ny=y==1&&j!=0?1:0;
-                                    nd[t/10][1][ny]+=v;
-                                }
+                            if(x==0&&i!=0) continue;
+                            if(x==1&&i==0&&p==0) continue;
+                            int nx=x==1&&i!=0?1:0;
+                            for(int j=0;j<=9;++j) {
+                                if(y==0&&j!=0) continue;
+                                if(y==1&&j==0&&p==0) continue;
+                                int ny=y==1&&j!=0?1:0;
+                                int t=i+j+c;
+                                if(t%10==a[p])
+                                    nd[t/10][nx][ny]+=v;
                             }
                         }
                     }

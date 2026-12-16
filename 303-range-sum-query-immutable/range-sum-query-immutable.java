@@ -1,11 +1,10 @@
 class NumArray {
-    int[] preSum;
-    public NumArray(int[] nums){
-        preSum=nums;
-        for (int i=1;i<preSum.length;++i) preSum[i] += preSum[i-1];  
+    int[] p;
+    public NumArray(int[] nums) {
+        p=new int[nums.length+1];
+        for(int i=0;i<nums.length;++i) p[i+1]=p[i]+nums[i];
     }
-    public int sumRange(int left, int right) {
-        if (left==0) return preSum[right];
-        return preSum[right]-preSum[left-1];
+    public int sumRange(int left,int right) {
+        return p[right+1]-p[left];
     }
 }

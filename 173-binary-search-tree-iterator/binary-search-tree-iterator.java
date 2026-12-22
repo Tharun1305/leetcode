@@ -1,25 +1,20 @@
 class BSTIterator {
-    private java.util.Deque<TreeNode> stack;
-
+    Stack<TreeNode> s=new Stack<>();
     public BSTIterator(TreeNode root) {
-        this.stack = new java.util.ArrayDeque<>();
-        pushLeft(root);
+        push(root);
     }
-
-    public int next() {
-        TreeNode node = stack.pollLast();
-        if (node.right != null) pushLeft(node.right);
-        return node.val;
-    }
-
-    public boolean hasNext() {
-        return !stack.isEmpty();
-    }
-
-    private void pushLeft(TreeNode node) {
-        while (node != null) {
-            stack.offerLast(node);
-            node = node.left;
+    void push(TreeNode r) {
+        while(r!=null) {
+            s.push(r);
+            r=r.left;
         }
+    }
+    public int next() {
+        TreeNode n=s.pop();
+        push(n.right);
+        return n.val;
+    }
+    public boolean hasNext() {
+        return !s.isEmpty();
     }
 }

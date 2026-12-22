@@ -1,15 +1,12 @@
 class Solution {
     public int numDecodings(String s) {
-        if (s.charAt(0) == '0') return 0;
-        int n = s.length(), p2 = 1, p1 = 1;
-        for (int i = 1; i < n; ++i) {
-            int cur = 0;
-            if (s.charAt(i) != '0') cur += p1;
-            int two = (s.charAt(i - 1) - '0') * 10 + (s.charAt(i) - '0');
-            if (two >= 10 && two <= 26) cur += p2;
-            p2 = p1;
-            p1 = cur;
+        int n=s.length(),a=1,b=0;
+        for(int i=n-1;i>=0;--i) {
+            int c=s.charAt(i)=='0'?0:a;
+            if(i<n-1&&s.charAt(i)=='1'||i<n-1&&s.charAt(i)=='2'&&s.charAt(i+1)<='6') c+=b;
+            b=a;
+            a=c;
         }
-        return p1;
+        return a;
     }
 }

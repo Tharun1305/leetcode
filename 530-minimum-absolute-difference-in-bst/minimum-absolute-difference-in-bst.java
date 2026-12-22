@@ -1,17 +1,14 @@
 class Solution {
-    private Integer prev = null;
-    private int minDiff = Integer.MAX_VALUE;
-
+    int prev=-1,ans=Integer.MAX_VALUE;
     public int getMinimumDifference(TreeNode root) {
-        inorder(root);
-        return minDiff;
+        dfs(root);
+        return ans;
     }
-
-    private void inorder(TreeNode node) {
-        if (node == null) return;
-        inorder(node.left);
-        if (prev != null) minDiff = Math.min(minDiff, node.val - prev);
-        prev = node.val;
-        inorder(node.right);
+    void dfs(TreeNode node){
+        if(node==null)return;
+        dfs(node.left);
+        if(prev>=0&&node.val-prev<ans)ans=node.val-prev;
+        prev=node.val;
+        dfs(node.right);
     }
 }

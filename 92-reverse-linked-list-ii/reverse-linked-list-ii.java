@@ -1,17 +1,14 @@
 class Solution {
-    public ListNode reverseBetween(ListNode head, int left, int right) {
-        if (head == null || left == right) return head;
-        ListNode dummy = new ListNode(0);
-        dummy.next = head;
-        ListNode prev = dummy;
-        for (int i = 1; i < left; ++i) prev = prev.next;
-        ListNode curr = prev.next;
-        for (int i = 0; i < right - left; ++i) {
-            ListNode next = curr.next;
-            curr.next = next.next;
-            next.next = prev.next;
-            prev.next = next;
+    public ListNode reverseBetween(ListNode head,int left,int right) {
+        ListNode d=new ListNode(0,head),p=d;
+        for(int i=1;i<left;++i) p=p.next;
+        ListNode c=p.next;
+        for(int i=0;i<right-left;++i) {
+            ListNode n=c.next;
+            c.next=n.next;
+            n.next=p.next;
+            p.next=n;
         }
-        return dummy.next;
+        return d.next;
     }
 }

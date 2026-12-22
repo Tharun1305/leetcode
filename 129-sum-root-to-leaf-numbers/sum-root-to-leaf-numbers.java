@@ -1,12 +1,17 @@
 class Solution {
+    int a=0;
     public int sumNumbers(TreeNode root) {
-        return dfs(root, 0);
+        dfs(root,0);
+        return a;
     }
-
-    private int dfs(TreeNode node, int curr) {
-        if (node == null) return 0;
-        curr = curr * 10 + node.val;
-        if (node.left == null && node.right == null) return curr;
-        return dfs(node.left, curr) + dfs(node.right, curr);
+    void dfs(TreeNode r,int n) {
+        if(r==null) return;
+        n=n*10+r.val;
+        if(r.left==null&&r.right==null) {
+            a+=n;
+            return;
+        }
+        dfs(r.left,n);
+        dfs(r.right,n);
     }
 }

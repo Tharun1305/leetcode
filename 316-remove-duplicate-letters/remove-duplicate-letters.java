@@ -1,18 +1,18 @@
 class Solution {
     public String removeDuplicateLetters(String s) {
-        int[] f=new int[26];
-        boolean[] v=new boolean[26];
-        for(int i=0;i<s.length();++i) ++f[s.charAt(i)-'a'];
-        char[] a=new char[26];
-        int n=0;
-        for(int i=0;i<s.length();++i) {
-            int c=s.charAt(i)-'a';
-            --f[c];
-            if(v[c]) continue;
-            while(n>0&&a[n-1]>s.charAt(i)&&f[a[n-1]-'a']>0) v[a[--n]-'a']=false;
-            a[n++]=s.charAt(i);
-            v[c]=true;
+        int[] a=new int[26];
+        boolean[] b=new boolean[26];
+        for(int i=0;i<s.length();i++) a[s.charAt(i)-'a']=i;
+        Stack<Character> st=new Stack<>();
+        for(int i=0;i<s.length();i++){
+            char c=s.charAt(i);
+            if(b[c-'a']) continue;
+            while(!st.isEmpty()&&c<st.peek()&&i<a[st.peek()-'a']) b[st.pop()-'a']=false;
+            st.push(c);
+            b[c-'a']=true;
         }
-        return new String(a,0,n);
+        StringBuilder r=new StringBuilder();
+        for(char c:st) r.append(c);
+        return r.toString();
     }
 }

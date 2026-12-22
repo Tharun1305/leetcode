@@ -1,22 +1,15 @@
 class Solution {
     public int nthUglyNumber(int n) {
-        int[] dp = new int[n];
-        dp[0] = 1;
-
-        int i2 = 0, i3 = 0, i5 = 0;
-
-        for (int i = 1; i < n; ++i) {
-            int a = dp[i2] * 2;
-            int b = dp[i3] * 3;
-            int c = dp[i5] * 5;
-
-            dp[i] = Math.min(a, Math.min(b, c));
-
-            if (dp[i] == a) ++i2;
-            if (dp[i] == b) ++i3;
-            if (dp[i] == c) ++i5;
+        int[] a=new int[n];
+        a[0]=1;
+        int i=0,j=0,k=0;
+        for(int x=1;x<n;++x){
+            int p=a[i]*2,q=a[j]*3,r=a[k]*5;
+            a[x]=Math.min(p,Math.min(q,r));
+            if(a[x]==p) ++i;
+            if(a[x]==q) ++j;
+            if(a[x]==r) ++k;
         }
-
-        return dp[n - 1];
+        return a[n-1];
     }
 }

@@ -1,40 +1,36 @@
 class NumArray {
-    int[] tree;
+    int[] a;
     int n;
 
     public NumArray(int[] nums) {
-        n = nums.length;
-        tree = new int[2 * n];
-
-        for (int i = 0; i < n; ++i) tree[n + i] = nums[i];
-
-        for (int i = n - 1; i > 0; --i)
-            tree[i] = tree[2 * i] + tree[2 * i + 1];
+        n=nums.length;
+        a=new int[n+1];
+        for(int i=0;i<n;i++) updateTree(i+1,nums[i]);
     }
 
-    public void update(int index, int val) {
-        index += n;
-        tree[index] = val;
-
-        while (index > 1) {
-            index /= 2;
-            tree[index] = tree[2 * index] + tree[2 * index + 1];
+    void updateTree(int i,int v) {
+        while(i<=n) {
+            a[i]+=v;
+            i+=i&-i;
         }
     }
 
-    public int sumRange(int left, int right) {
-        left += n;
-        right += n;
-        int sum = 0;
+    public void update(int index,int val) {
+        int d=val-sumRange(index,index);
+        updateTree(index+1,d);
+    }
 
-        while (left <= right) {
-            if (left % 2 == 1) sum += tree[left++];
-            if (right % 2 == 0) sum += tree[right--];
-
-            left /= 2;
-            right /= 2;
+    int query(int i) {
+        int s=0;
+        while(i>0) {
+            s+=a[i];
+            i-=i&-i;
         }
+        return s;
+    }
 
-        return sum;
+    public int sumRange(int left,int right) {
+        return query(right+1)-query(left);
     }
 }
+

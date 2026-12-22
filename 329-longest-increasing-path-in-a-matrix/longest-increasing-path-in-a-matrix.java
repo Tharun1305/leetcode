@@ -1,21 +1,20 @@
-
 class Solution {
-    public int getLongestPath(int i,int j,int[][] matrix,int[][] cache) {
-        if(cache[i][j]!=0) return cache[i][j];
-        int max=0,val=matrix[i][j];
-        if(i+1<matrix.length&&matrix[i+1][j]>val) max=Math.max(max,getLongestPath(i+1,j,matrix,cache));
-        if(i-1>=0&&matrix[i-1][j]>val) max=Math.max(max,getLongestPath(i-1,j,matrix,cache));
-        if(j+1<matrix[0].length&&matrix[i][j+1]>val) max=Math.max(max,getLongestPath(i,j+1,matrix,cache));
-        if(j-1>=0&&matrix[i][j-1]>val) max=Math.max(max,getLongestPath(i,j-1,matrix,cache));
-        return cache[i][j]=1+max;
-    }
-
-    public int longestIncreasingPath(int[][] matrix) {
-        int n=matrix.length,m=matrix[0].length,ans=0;
-        int[][] cache=new int[n][m];
-        for(int i=0;i<n;++i)
-            for(int j=0;j<m;++j)
-                ans=Math.max(ans,getLongestPath(i,j,matrix,cache));
+    public int longestIncreasingPath(int[][] a) {
+        int m=a.length,n=a[0].length;
+        int[][] d=new int[m][n];
+        int[][] x={{0,1},{1,0},{0,-1},{-1,0}};
+        int ans=0;
+        for(int i=0;i<m;i++) for(int j=0;j<n;j++) ans=Math.max(ans,dfs(a,d,i,j,x));
         return ans;
+    }
+    int dfs(int[][] a,int[][] d,int i,int j,int[][] x) {
+        if(d[i][j]>0) return d[i][j];
+        d[i][j]=1;
+        for(int[] v:x) {
+            int r=i+v[0],c=j+v[1];
+            if(r>=0&&r<a.length&&c>=0&&c<a[0].length&&a[r][c]>a[i][j])
+                d[i][j]=Math.max(d[i][j],1+dfs(a,d,r,c,x));
+        }
+        return d[i][j];
     }
 }

@@ -1,38 +1,32 @@
-
 class RandomizedCollection {
-    List<Integer> list;
-    Map<Integer,Set<Integer>> map;
-    Random random;
+    List<Integer> a=new ArrayList<>();
+    Map<Integer,Set<Integer>> m=new HashMap<>();
+    Random r=new Random();
 
-    public RandomizedCollection() {
-        list=new ArrayList<>();
-        map=new HashMap<>();
-        random=new Random();
-    }
+    public RandomizedCollection() {}
 
     public boolean insert(int val) {
-        boolean res=!map.containsKey(val);
-        map.computeIfAbsent(val,k->new HashSet<>()).add(list.size());
-        list.add(val);
-        return res;
+        boolean b=!m.containsKey(val);
+        m.computeIfAbsent(val,k->new HashSet<>()).add(a.size());
+        a.add(val);
+        return b;
     }
 
     public boolean remove(int val) {
-        if(!map.containsKey(val)) return false;
-        int idx=map.get(val).iterator().next();
-        int last=list.size()-1,lastVal=list.get(last);
-        map.get(val).remove(idx);
-        map.get(lastVal).remove(last);
-        if(idx!=last) {
-            list.set(idx,lastVal);
-            map.get(lastVal).add(idx);
+        if(!m.containsKey(val)) return false;
+        int i=m.get(val).iterator().next(),x=a.get(a.size()-1);
+        m.get(val).remove(i);
+        if(i<a.size()-1) {
+            m.get(x).remove(a.size()-1);
+            m.get(x).add(i);
+            a.set(i,x);
         }
-        list.remove(last);
-        if(map.get(val).isEmpty()) map.remove(val);
+        a.remove(a.size()-1);
+        if(m.get(val).isEmpty()) m.remove(val);
         return true;
     }
 
     public int getRandom() {
-        return list.get(random.nextInt(list.size()));
+        return a.get(r.nextInt(a.size()));
     }
 }

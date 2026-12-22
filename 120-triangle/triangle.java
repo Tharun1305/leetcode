@@ -1,12 +1,11 @@
 class Solution {
     public int minimumTotal(List<List<Integer>> triangle) {
-        for(int i=triangle.size()-2;i>=0;--i){
-            for(int j=0;j<triangle.get(i).size();++j){
-                int below=triangle.get(i+1).get(j);
-                int belowRight=triangle.get(i+1).get(j+1);
-                triangle.get(i).set(j,triangle.get(i).get(j)+Math.min(below,belowRight));
-            }
-        }
-        return triangle.get(0).get(0);
+        int n=triangle.size();
+        int[] d=new int[n];
+        for(int i=0;i<n;++i) d[i]=triangle.get(n-1).get(i);
+        for(int i=n-2;i>=0;--i)
+            for(int j=0;j<=i;++j)
+                d[j]=triangle.get(i).get(j)+Math.min(d[j],d[j+1]);
+        return d[0];
     }
 }

@@ -1,18 +1,25 @@
 public class NestedIterator implements Iterator<Integer> {
-    private final Deque<NestedInteger> s=new ArrayDeque<>();
+    Stack<Iterator<NestedInteger>> s=new Stack<>();
     public NestedIterator(List<NestedInteger> nestedList) {
-        for(int i=nestedList.size()-1;i>=0;--i) s.push(nestedList.get(i));
+        s.push(nestedList.iterator());
     }
     public Integer next() {
-        return s.pop().getInteger();
+        hasNext();
+        return s.peek().next().getInteger();
     }
     public boolean hasNext() {
         while(!s.isEmpty()) {
-            NestedInteger n=s.peek();
-            if(n.isInteger()) return true;
-            s.pop();
-            List<NestedInteger> l=n.getList();
-            for(int i=l.size()-1;i>=0;--i) s.push(l.get(i));
+            if(!s.peek().hasNext()) s.pop();
+            else {
+                NestedInteger x=s.peek().next();
+                if(x.isInteger()) {
+                    List<NestedInteger> a=new ArrayList<>();
+                    a.add(x);
+                    s.push(a.iterator());
+                    return true;
+                }
+                s.push(x.getList().iterator());
+            }
         }
         return false;
     }

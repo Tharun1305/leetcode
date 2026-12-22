@@ -1,30 +1,22 @@
 class Solution {
     int[][][] dp;
-    int[] a,c;
-    public int removeBoxes(int[] b) {
-        int n=b.length,m=0;
-        a=new int[n];
-        c=new int[n];
-        for(int x:b) {
-            if(m>0&&a[m-1]==x) ++c[m-1];
-            else {
-                a[m]=x;
-                c[m++]=1;
-            }
-        }
-        dp=new int[m][m][n+1];
-        return dfs(0,m-1,0);
+    public int removeBoxes(int[] boxes) {
+        int n=boxes.length;
+        dp=new int[n][n][n];
+        return dfs(boxes,0,n-1,0);
     }
-    int dfs(int l,int r,int k) {
-        if(l>r) return 0;
-        if(dp[l][r][k]>0) return dp[l][r][k];
-        int t=c[r]+k;
-        int res=dfs(l,r-1,0)+t*t;
-        for(int i=l;i<r;++i) {
-            if(a[i]==a[r]) {
-                res=Math.max(res,dfs(l,i,t)+dfs(i+1,r-1,0));
+    int dfs(int[] b,int l,int r,int k){
+        if(l>r)return 0;
+        if(dp[l][r][k]!=0)return dp[l][r][k];
+        int l0=l,k0=k;
+        while(l+1<=r&&b[l+1]==b[l]){++l;++k;}
+        int ans=(k+1)*(k+1)+dfs(b,l+1,r,0);
+        for(int m=l+1;m<=r;++m){
+            if(b[m]==b[l]){
+                int cur=dfs(b,l+1,m-1,0)+dfs(b,m,r,k+1);
+                if(cur>ans)ans=cur;
             }
         }
-        return dp[l][r][k]=res;
+        return dp[l0][r][k0]=ans;
     }
 }

@@ -1,22 +1,16 @@
 class Solution {
-    public String getHint(String secret, String guess) {
-        int bulls = 0, cows = 0;
-        int[] count = new int[10];
-
-        for (int i = 0; i < secret.length(); ++i) {
-            char s = secret.charAt(i);
-            char g = guess.charAt(i);
-
-            if (s == g) ++bulls;
+    public String getHint(String secret,String guess) {
+        int[] a=new int[10];
+        int b=0,c=0;
+        for(int i=0;i<secret.length();i++) {
+            if(secret.charAt(i)==guess.charAt(i)) ++b;
             else {
-                if (count[s - '0'] < 0) ++cows;
-                if (count[g - '0'] > 0) ++cows;
-
-                ++count[s - '0'];
-                --count[g - '0'];
+                if(a[secret.charAt(i)-'0']<0) ++c;
+                if(a[guess.charAt(i)-'0']>0) ++c;
+                ++a[secret.charAt(i)-'0'];
+                --a[guess.charAt(i)-'0'];
             }
         }
-
-        return bulls + "A" + cows + "B";
+        return b+"A"+c+"B";
     }
 }

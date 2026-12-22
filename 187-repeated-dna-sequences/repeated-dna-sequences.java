@@ -1,13 +1,10 @@
 class Solution {
     public List<String> findRepeatedDnaSequences(String s) {
-        Set<String> seen = new HashSet<>();
-        Set<String> ans = new LinkedHashSet<>();
-
-        for (int i = 0; i + 10 <= s.length(); ++i) {
-            String sub = s.substring(i, i + 10);
-            if (!seen.add(sub)) ans.add(sub);
+        Set<String> a=new HashSet<>(),b=new HashSet<>();
+        for(int i=0;i+10<=s.length();++i) {
+            String t=s.substring(i,i+10);
+            if(!b.add(t)) a.add(t);
         }
-
-        return new ArrayList<>(ans);
+        return new ArrayList<>(a);
     }
 }

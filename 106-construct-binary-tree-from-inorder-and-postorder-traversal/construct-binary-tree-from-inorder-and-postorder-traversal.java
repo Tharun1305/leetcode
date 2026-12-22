@@ -1,21 +1,17 @@
 class Solution {
-    private int postIdx;
-    Map<Integer, Integer> idxMap;
-    public TreeNode buildTree(int[] inorder, int[] postorder) {
-        this.postIdx = postorder.length - 1;
-        this.idxMap = new java.util.HashMap<>();
-        for (int i = 0; i < inorder.length; ++i) {
-            idxMap.put(inorder[i], i);
-        }
-        return build(postorder, 0, inorder.length - 1);
+    int i;
+    HashMap<Integer,Integer> m=new HashMap<>();
+    public TreeNode buildTree(int[] inorder,int[] postorder) {
+        i=postorder.length-1;
+        for(int j=0;j<inorder.length;++j) m.put(inorder[j],j);
+        return build(postorder,0,inorder.length-1);
     }
-    private TreeNode build(int[] postorder, int left, int right) {
-        if (left > right) return null;
-        int rootVal = postorder[postIdx--];
-        TreeNode root = new TreeNode(rootVal);
-        int mid = idxMap.get(rootVal);
-        root.right = build(postorder, mid + 1, right);
-        root.left = build(postorder, left, mid - 1);
-        return root;
+    TreeNode build(int[] p,int l,int r) {
+        if(l>r) return null;
+        TreeNode n=new TreeNode(p[i--]);
+        int k=m.get(n.val);
+        n.right=build(p,k+1,r);
+        n.left=build(p,l,k-1);
+        return n;
     }
 }

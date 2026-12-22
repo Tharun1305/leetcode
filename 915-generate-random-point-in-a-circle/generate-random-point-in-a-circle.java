@@ -1,20 +1,12 @@
-import java.util.concurrent.ThreadLocalRandom;
-
 class Solution {
-    private final double r, cx, cy;
-
-    public Solution(double radius, double x_center, double y_center) {
-        this.r = radius;
-        this.cx = x_center;
-        this.cy = y_center;
+    double r,x,y;
+    java.util.Random rng=new java.util.Random();
+    public Solution(double radius,double x_center,double y_center) {
+        r=radius;x=x_center;y=y_center;
     }
-
     public double[] randPoint() {
-        ThreadLocalRandom rng = ThreadLocalRandom.current();
-        while (true) {
-            double dx = rng.nextDouble(-r, r);
-            double dy = rng.nextDouble(-r, r);
-            if (dx * dx + dy * dy <= r * r) return new double[]{cx + dx, cy + dy};
-        }
+        double ang=rng.nextDouble()*2*Math.PI;
+        double dist=r*Math.sqrt(rng.nextDouble());
+        return new double[]{x+dist*Math.cos(ang),y+dist*Math.sin(ang)};
     }
 }

@@ -1,21 +1,16 @@
 class Solution {
-    private int preIdx = 0;
-    private java.util.Map<Integer, Integer> inorderIdx = new java.util.HashMap<>();
-
-    public TreeNode buildTree(int[] preorder, int[] inorder) {
-        for (int i = 0; i < inorder.length; ++i) {
-            inorderIdx.put(inorder[i], i);
-        }
-        return build(preorder, 0, inorder.length - 1);
+    int i=0;
+    HashMap<Integer,Integer> m=new HashMap<>();
+    public TreeNode buildTree(int[] preorder,int[] inorder) {
+        for(int j=0;j<inorder.length;++j) m.put(inorder[j],j);
+        return build(preorder,0,inorder.length-1);
     }
-
-    private TreeNode build(int[] preorder, int left, int right) {
-        if (left > right) return null;
-        int rootVal = preorder[preIdx++];
-        TreeNode root = new TreeNode(rootVal);
-        int mid = inorderIdx.get(rootVal);
-        root.left = build(preorder, left, mid - 1);
-        root.right = build(preorder, mid + 1, right);
-        return root;
+    TreeNode build(int[] p,int l,int r) {
+        if(l>r) return null;
+        TreeNode n=new TreeNode(p[i++]);
+        int k=m.get(n.val);
+        n.left=build(p,l,k-1);
+        n.right=build(p,k+1,r);
+        return n;
     }
 }

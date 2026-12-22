@@ -1,16 +1,13 @@
 class Solution {
-    private int maxDiameter = 0;
-
+    int ans=0;
     public int diameterOfBinaryTree(TreeNode root) {
-        depth(root);
-        return maxDiameter;
+        dfs(root);
+        return ans;
     }
-
-    private int depth(TreeNode node) {
-        if (node == null) return 0;
-        int left = depth(node.left);
-        int right = depth(node.right);
-        if (left + right > maxDiameter) maxDiameter = left + right;
-        return 1 + (left > right ? left : right);
+    int dfs(TreeNode node){
+        if(node==null)return 0;
+        int l=dfs(node.left),r=dfs(node.right);
+        if(l+r>ans)ans=l+r;
+        return 1+(l>r?l:r);
     }
 }

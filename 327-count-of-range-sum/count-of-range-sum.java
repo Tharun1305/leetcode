@@ -1,34 +1,24 @@
-
 class Solution {
-    private long[] sum;
-    private int lower,upper;
-
     public int countRangeSum(int[] nums,int lower,int upper) {
-        this.lower=lower;
-        this.upper=upper;
-        sum=new long[nums.length+1];
-        for(int i=0;i<nums.length;++i) sum[i+1]=sum[i]+nums[i];
-        return mergeSort(0,nums.length);
+        long[] a=new long[nums.length+1];
+        for(int i=0;i<nums.length;i++) a[i+1]=a[i]+nums[i];
+        return sort(a,0,a.length,lower,upper);
     }
-
-    private int mergeSort(int low,int high) {
-        if(low>=high) return 0;
-        int mid=low+(high-low)/2;
-        int ans=mergeSort(low,mid)+mergeSort(mid+1,high);
-        int j=mid+1,k=mid+1;
-        for(int i=low;i<=mid;++i) {
-            while(j<=high&&sum[j]-sum[i]<lower) ++j;
-            while(k<=high&&sum[k]-sum[i]<=upper) ++k;
-            ans+=k-j;
+    int sort(long[] a,int l,int r,int low,int high) {
+        if(r-l<=1) return 0;
+        int m=(l+r)/2,c=sort(a,l,m,low,high)+sort(a,m,r,low,high);
+        int i=m,j=m,k=m,t=l;
+        long[] b=new long[r-l];
+        for(int x=l;x<m;x++) {
+            while(i<r&&a[i]-a[x]<low) ++i;
+            while(j<r&&a[j]-a[x]<=high) ++j;
+            c+=j-i;
         }
-        long[] temp=new long[high-low+1];
-        int i=low,r=0;
-        j=mid+1;
-        while(i<=mid&&j<=high)
-            temp[r++]=sum[i]<=sum[j]?sum[i++]:sum[j++];
-        while(i<=mid) temp[r++]=sum[i++];
-        while(j<=high) temp[r++]=sum[j++];
-        for(i=0;i<temp.length;++i) sum[low+i]=temp[i];
-        return ans;
+        int p=l,q=m;
+        while(p<m&&q<r) b[t++-l]=a[p]<=a[q]?a[p++]:a[q++];
+        while(p<m) b[t++-l]=a[p++];
+        while(q<r) b[t++-l]=a[q++];
+        System.arraycopy(b,0,a,l,b.length);
+        return c;
     }
 }

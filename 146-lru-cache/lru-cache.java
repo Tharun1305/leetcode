@@ -1,71 +1,52 @@
-class Node {
-    int key;
-    int val;
-    Node prev;
-    Node next;
-
-    public Node(int key, int val) {
-        this.key = key;
-        this.val = val;
-        this.prev = null;
-        this.next = null;
-    }
-}
-
-
 class LRUCache {
-
-    private int cap;
-    private Map<Integer, Node> cache;
-    private Node oldest;
-    private Node latest;
-
+    class Node {
+        int k,v;
+        Node p,n;
+        Node(int k,int v) {
+            this.k=k;
+            this.v=v;
+        }
+    }
+    int c;
+    HashMap<Integer,Node> m=new HashMap<>();
+    Node h=new Node(0,0),t=new Node(0,0);
     public LRUCache(int capacity) {
-        this.cap = capacity;
-        this.cache = new HashMap<>();
-        this.oldest = new Node(0, 0);
-        this.latest = new Node(0, 0);
-        this.oldest.next = this.latest;
-        this.latest.prev = this.oldest;
+        c=capacity;
+        h.n=t;
+        t.p=h;
     }
-
+    void remove(Node x) {
+        x.p.n=x.n;
+        x.n.p=x.p;
+    }
+    void insert(Node x) {
+        x.n=h.n;
+        x.p=h;
+        h.n.p=x;
+        h.n=x;
+    }
     public int get(int key) {
-        if (cache.containsKey(key)) {
-            Node node = cache.get(key);
-            remove(node);
-            insert(node);
-            return node.val;
-        }
-        return -1;
+        if(!m.containsKey(key)) return -1;
+        Node x=m.get(key);
+        remove(x);
+        insert(x);
+        return x.v;
     }
-
-    private void remove(Node node) {
-        Node prev = node.prev;
-        Node next = node.next;
-        prev.next = next;
-        next.prev = prev;
-    }
-
-    private void insert(Node node) {
-        Node prev = latest.prev;
-        Node next = latest;
-        prev.next = next.prev = node;
-        node.next = next;
-        node.prev = prev;
-    }
-
-    public void put(int key, int value) {
-        if (cache.containsKey(key)) {
-            remove(cache.get(key));
-        }
-        Node newNode = new Node(key, value);
-        cache.put(key, newNode);
-        insert(newNode);
-
-        if (cache.size() > cap) {
-            Node lru = oldest.next;
-            remove(lru);
-            cache.remove(lru.key);
+    public void put(int key,int value) {
+        if(m.containsKey(key)) {
+            Node x=m.get(key);
+            remove(x);
+            x.v=value;
+            insert(x);
+        } else {
+            if(m.size()==c) {
+                Node x=t.p;
+                remove(x);
+                m.remove(x.k);
+            }
+            Node x=new Node(key,value);
+            insert(x);
+            m.put(key,x);
         }
     }
 }

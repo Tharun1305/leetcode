@@ -1,40 +1,23 @@
 class Solution {
     public String nearestPalindromic(String n) {
-        int len = n.length();
-        int i = len % 2 == 0 ? len / 2 - 1 : len / 2;
-        long firstHalf = Long.parseLong(n.substring(0, i + 1));
-        List<Long> candidates = new ArrayList<>();
-        candidates.add(halfToPalindrome(firstHalf, len % 2 == 0));
-        candidates.add(halfToPalindrome(firstHalf + 1, len % 2 == 0));
-        candidates.add(halfToPalindrome(firstHalf - 1, len % 2 == 0));
-        candidates.add((long) Math.pow(10, len - 1) - 1);
-        candidates.add((long) Math.pow(10, len) + 1);
-        long diff = Long.MAX_VALUE;
-        long res = 0;
-        long nl = Long.parseLong(n);
-        for (long cand : candidates) {
-            if (cand == nl) {
-                continue;
-            }
-            if (Math.abs(cand - nl) < diff) {
-                diff = Math.abs(cand - nl);
-                res = cand;
-            } else if (Math.abs(cand - nl) == diff) {
-                res = Math.min(res, cand);
-            }
+        int len=n.length();
+        long num=Long.parseLong(n);
+        long[] cand=new long[5];
+        cand[0]=(long)Math.pow(10,len-1)-1;
+        cand[1]=(long)Math.pow(10,len)+1;
+        long prefix=Long.parseLong(n.substring(0,(len+1)/2));
+        for(int i=0;i<3;++i){
+            long p=prefix+i-1;
+            String s=String.valueOf(p);
+            String rev=new StringBuilder(s).reverse().toString();
+            String pal=s+(len%2==0?rev:rev.substring(1));
+            cand[i+2]=Long.parseLong(pal);
         }
-        return String.valueOf(res);
-    }
-
-    private long halfToPalindrome(long left, boolean even) {
-        long res = left;
-        if (!even) {
-            left = left / 10;
+        long ans=-1;
+        for(long c:cand){
+            if(c==num)continue;
+            if(ans==-1||Math.abs(c-num)<Math.abs(ans-num)||(Math.abs(c-num)==Math.abs(ans-num)&&c<ans))ans=c;
         }
-        while (left > 0) {
-            res = res * 10 + (left % 10);
-            left /= 10;
-        }
-        return res;
+        return String.valueOf(ans);
     }
 }

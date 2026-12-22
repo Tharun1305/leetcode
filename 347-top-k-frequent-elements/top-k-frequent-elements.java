@@ -1,29 +1,20 @@
 class Solution {
-    public int[] topKFrequent(int[] nums, int k) {
-        java.util.HashMap<Integer, Integer> freq = new java.util.HashMap<>();
-        int maxFreq = 0;
-        for (int num : nums) {
-            int c = freq.getOrDefault(num, 0) + 1;
-            freq.put(num, c);
-            if (c > maxFreq) maxFreq = c;
+    public int[] topKFrequent(int[] nums,int k) {
+        Map<Integer,Integer> m=new HashMap<>();
+        for(int x:nums) m.put(x,m.getOrDefault(x,0)+1);
+        List<Integer>[] a=new List[nums.length+1];
+        for(int x:m.keySet()) {
+            int f=m.get(x);
+            if(a[f]==null) a[f]=new ArrayList<>();
+            a[f].add(x);
         }
-        @SuppressWarnings("unchecked")
-        java.util.List<Integer>[] buckets = new java.util.List[maxFreq + 1];
-        for (java.util.Map.Entry<Integer, Integer> entry : freq.entrySet()) {
-            int count = entry.getValue();
-            if (buckets[count] == null) buckets[count] = new java.util.ArrayList<>();
-            buckets[count].add(entry.getKey());
-        }
-        int[] ans = new int[k];
-        int idx = 0;
-        for (int f = maxFreq; f >= 1 && idx < k; --f) {
-            java.util.List<Integer> bucket = buckets[f];
-            if (bucket != null) {
-                for (int i = 0; i < bucket.size() && idx < k; ++i) {
-                    ans[idx++] = bucket.get(i);
-                }
+        int[] r=new int[k];
+        int j=0;
+        for(int i=a.length-1;i>=0&&j<k;i--)
+            if(a[i]!=null) for(int x:a[i]) {
+                r[j++]=x;
+                if(j==k) break;
             }
-        }
-        return ans;
+        return r;
     }
 }

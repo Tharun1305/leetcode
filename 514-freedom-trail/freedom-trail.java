@@ -1,33 +1,37 @@
 class Solution {
-    public int findRotateSteps(String ring, String key) {
-        int n = ring.length();
-        int m = key.length();
-        List<Integer>[] pos = new ArrayList[26];
-        for (int i = 0; i < 26; ++i) {
-            pos[i] = new ArrayList<>();
+    public int findRotateSteps(String ring,String key) {
+        int n=ring.length(),m=key.length();
+        int[][] pos=new int[26][n];
+        int[] cnt=new int[26];
+        for(int i=0;i<n;++i){int c=ring.charAt(i)-'a';pos[c][cnt[c]++]=i;}
+        int[] dp=new int[n];
+        int c0=key.charAt(0)-'a';
+        for(int k=0;k<cnt[c0];++k){
+            int p=pos[c0][k];
+            int d=p<n-p?p:n-p;
+            dp[p]=d+1;
         }
-        for (int i = 0; i < n; ++i) {
-            pos[ring.charAt(i) - 'a'].add(i);
-        }
-        int[][] dp = new int[m][n];
-        for (int[] row : dp) {
-            Arrays.fill(row, Integer.MAX_VALUE);
-        }
-        for (int p : pos[key.charAt(0) - 'a']) {
-            dp[0][p] = Math.min(p, n - p) + 1;
-        }
-        for (int i = 1; i < m; ++i) {
-            for (int cur : pos[key.charAt(i) - 'a']) {
-                for (int prev : pos[key.charAt(i - 1) - 'a']) {
-                    int diff = Math.abs(cur - prev);
-                    int step = Math.min(diff, n - diff);
-                    dp[i][cur] = Math.min(dp[i][cur], dp[i - 1][prev] + step + 1);
+        for(int i=1;i<m;++i){
+            int[] ndp=new int[n];
+            java.util.Arrays.fill(ndp,Integer.MAX_VALUE/2);
+            int cur=key.charAt(i)-'a',prev=key.charAt(i-1)-'a';
+            for(int k=0;k<cnt[cur];++k){
+                int p=pos[cur][k];
+                for(int j=0;j<cnt[prev];++j){
+                    int q=pos[prev][j];
+                    int diff=Math.abs(p-q);
+                    int d=diff<n-diff?diff:n-diff;
+                    int val=dp[q]+d+1;
+                    if(val<ndp[p])ndp[p]=val;
                 }
             }
+            dp=ndp;
         }
-        int ans = Integer.MAX_VALUE;
-        for (int p : pos[key.charAt(m - 1) - 'a']) {
-            ans = Math.min(ans, dp[m - 1][p]);
+        int ans=Integer.MAX_VALUE;
+        int last=key.charAt(m-1)-'a';
+        for(int k=0;k<cnt[last];++k){
+            int v=dp[pos[last][k]];
+            if(v<ans)ans=v;
         }
         return ans;
     }

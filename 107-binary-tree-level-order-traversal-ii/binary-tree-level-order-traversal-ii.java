@@ -1,20 +1,21 @@
 class Solution {
     public List<List<Integer>> levelOrderBottom(TreeNode root) {
-        List<List<Integer>> res = new LinkedList<>();
-        if (root == null) return res;
-        Queue<TreeNode> q = new ArrayDeque<>();
+        List<List<Integer>> a=new ArrayList<>();
+        if(root==null) return a;
+        Queue<TreeNode> q=new LinkedList<>();
         q.offer(root);
-        while (!q.isEmpty()) {
-            int size = q.size();
-            List<Integer> level = new ArrayList<>(size);
-            for (int i = 0; i < size; ++i) {
-                TreeNode node = q.poll();
-                level.add(node.val);
-                if (node.left != null) q.offer(node.left);
-                if (node.right != null) q.offer(node.right);
+        while(!q.isEmpty()) {
+            int n=q.size();
+            List<Integer> b=new ArrayList<>();
+            for(int i=0;i<n;++i) {
+                TreeNode t=q.poll();
+                b.add(t.val);
+                if(t.left!=null) q.offer(t.left);
+                if(t.right!=null) q.offer(t.right);
             }
-            res.add(0, level);
+            a.add(b);
         }
-        return res;
+        Collections.reverse(a);
+        return a;
     }
 }

@@ -1,13 +1,7 @@
 class Solution {
-    public int poorPigs(int buckets, int minutesToDie, int minutesToTest) {
-        int base = minutesToTest / minutesToDie + 1;
-        int ans = 0;
-        long n = 1;
-
-        while (n < buckets) {
-            n *= base;
-            ++ans;
-        }
-        return ans;
+    public int poorPigs(int buckets,int minutesToDie,int minutesToTest) {
+        int states=minutesToTest/minutesToDie+1,pigs=0,cap=1;
+        while(cap<buckets){cap*=states;pigs++;}
+        return pigs;
     }
 }

@@ -1,81 +1,40 @@
 class Solution {
-    private static final int R = 0, C = 1;
-    private final int[][] DIRS = {{0,1},{1,0},{0,-1},{-1,0}};
-
-    private static class TrieNode {
-        TrieNode[] children = new TrieNode[26];
-        String word = null; 
+    class Node {
+        Node[] next=new Node[26];
+        String word;
     }
-
-    private TrieNode buildTrie(String[] words) {
-        TrieNode root = new TrieNode();
-        for (String w : words) {
-            TrieNode node = root;
-            for (char ch : w.toCharArray()) {
-                int idx = ch - 'a';
-                if (node.children[idx] == null) node.children[idx] = new TrieNode();
-                node = node.children[idx];
+    Node root=new Node();
+    List<String> ans=new ArrayList<>();
+    public List<String> findWords(char[][] board,String[] words) {
+        for(String w:words){
+            Node p=root;
+            for(char c:w.toCharArray()){
+                int i=c-'a';
+                if(p.next[i]==null) p.next[i]=new Node();
+                p=p.next[i];
             }
-            node.word = w;
+            p.word=w;
         }
-        return root;
+        for(int i=0;i<board.length;++i)
+            for(int j=0;j<board[0].length;++j)
+                dfs(board,i,j,root);
+        return ans;
     }
-
-    public List<String> findWords(char[][] board, String[] words) {
-        if (board == null || board.length == 0 || words == null || words.length == 0)
-            return Collections.emptyList();
-
-        int m = board.length, n = board[0].length;
-        TrieNode root = buildTrie(words);
-        Set<String> found = new HashSet<>();
-
-        for (int i = 0; i < m; ++i) {
-            for (int j = 0; j < n; ++j) {
-                int idx = board[i][j] - 'a';
-                if (idx >= 0 && idx < 26 && root.children[idx] != null) {
-                    dfs(board, i, j, root, found);
-                }
-            }
+    void dfs(char[][] b,int i,int j,Node p){
+        if(i<0||j<0||i==b.length||j==b[0].length||b[i][j]=='#') return;
+        int k=b[i][j]-'a';
+        p=p.next[k];
+        if(p==null) return;
+        if(p.word!=null){
+            ans.add(p.word);
+            p.word=null;
         }
-        return new ArrayList<>(found);
-    }
-
-    private void dfs(char[][] board, int r, int c, TrieNode parent, Set<String> found) {
-        char ch = board[r][c];
-        int ci = ch - 'a';
-        TrieNode node = parent.children[ci];
-        if (node == null) return;
-
-        if (node.word != null) {
-            found.add(node.word);
-            node.word = null;
-        }
-
-        board[r][c] = '#';
-
-        for (int[] d : DIRS) {
-            int nr = r + d[R], nc = c + d[C];
-            if (nr < 0 || nr >= board.length || nc < 0 || nc >= board[0].length) continue;
-            char nxt = board[nr][nc];
-            if (nxt == '#') continue;
-            int nxtIdx = nxt - 'a';
-            if (nxtIdx < 0 || nxtIdx >= 26) continue;
-            if (node.children[nxtIdx] != null) {
-                dfs(board, nr, nc, node, found);
-            }
-        }
-
-        board[r][c] = ch;
-
-        if (node.word == null && noChildren(node)) {
-            parent.children[ci] = null;
-        }
-    }
-
-    private boolean noChildren(TrieNode node) {
-        for (TrieNode ch : node.children) {
-            if (ch != null) return false;
-        }
-        return true;
+        char c=b[i][j];
+        b[i][j]='#';
+        dfs(b,i+1,j,p);
+        dfs(b,i-1,j,p);
+        dfs(b,i,j+1,p);
+        dfs(b,i,j-1,p);
+        b[i][j]=c;
     }
 }

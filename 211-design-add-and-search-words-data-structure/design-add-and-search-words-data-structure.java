@@ -1,39 +1,29 @@
 class WordDictionary {
-    private static class Node {
-        Node[] children = new Node[26];
-        boolean isEnd;
+    class Node {
+        Node[] c=new Node[26];
+        boolean end;
     }
-
-    private final Node root;
-
-    public WordDictionary() {
-        this.root = new Node();
-    }
-
+    Node root=new Node();
     public void addWord(String word) {
-        Node curr = root;
-        for (int i = 0, n = word.length(); i < n; ++i) {
-            int idx = word.charAt(i) - 'a';
-            if (curr.children[idx] == null) curr.children[idx] = new Node();
-            curr = curr.children[idx];
+        Node p=root;
+        for(char x:word.toCharArray()) {
+            int i=x-'a';
+            if(p.c[i]==null) p.c[i]=new Node();
+            p=p.c[i];
         }
-        curr.isEnd = true;
+        p.end=true;
     }
-
     public boolean search(String word) {
-        return dfs(word, 0, root);
+        return dfs(word,0,root);
     }
-
-    private boolean dfs(String word, int pos, Node curr) {
-        if (curr == null) return false;
-        if (pos == word.length()) return curr.isEnd;
-        char c = word.charAt(pos);
-        if (c == '.') {
-            for (int i = 0; i < 26; ++i) {
-                if (curr.children[i] != null && dfs(word, pos + 1, curr.children[i])) return true;
-            }
+    boolean dfs(String s,int i,Node p) {
+        if(i==s.length()) return p.end;
+        char x=s.charAt(i);
+        if(x=='.') {
+            for(Node n:p.c)
+                if(n!=null&&dfs(s,i+1,n)) return true;
             return false;
         }
-        return dfs(word, pos + 1, curr.children[c - 'a']);
+        return p.c[x-'a']!=null&&dfs(s,i+1,p.c[x-'a']);
     }
 }

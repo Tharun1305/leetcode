@@ -1,15 +1,11 @@
 class Solution {
     public int hIndex(int[] citations) {
-        int n = citations.length;
-        int left = 0, right = n;
-
-        while (left < right) {
-            int mid = left + (right - left) / 2;
-
-            if (citations[mid] >= n - mid) right = mid;
-            else left = mid + 1;
+        int l=0,r=citations.length-1,n=citations.length;
+        while(l<=r){
+            int m=l+(r-l)/2;
+            if(citations[m]>=n-m) r=m-1;
+            else l=m+1;
         }
-
-        return n - left;
+        return n-l;
     }
 }

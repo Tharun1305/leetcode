@@ -1,30 +1,20 @@
-
 class Solution {
-    public int maxSumSubmatrix(int[][] matrix,int k) {
-        int m=matrix.length,n=matrix[0].length,ans=Integer.MIN_VALUE;
-        if(m>n) {
-            int[][] temp=new int[n][m];
-            for(int i=0;i<m;++i)
-                for(int j=0;j<n;++j)
-                    temp[j][i]=matrix[i][j];
-            matrix=temp;
-            m=matrix.length;
-            n=matrix[0].length;
-        }
-        for(int i=0;i<m;++i) {
-            int[] sum=new int[n];
-            for(int j=i;j<m;++j) {
-                for(int c=0;c<n;++c) sum[c]+=matrix[j][c];
-                TreeSet<Integer> set=new TreeSet<>();
-                set.add(0);
-                int cur=0;
-                for(int val:sum) {
-                    cur+=val;
-                    Integer x=set.ceiling(cur-k);
-                    if(x!=null) ans=Math.max(ans,cur-x);
-                    if(ans==k) return k;
-                    set.add(cur);
+    public int maxSumSubmatrix(int[][] a,int k) {
+        int m=a.length,n=a[0].length,ans=Integer.MIN_VALUE;
+        for(int l=0;l<n;l++){
+            int[] s=new int[m];
+            for(int r=l;r<n;r++){
+                for(int i=0;i<m;i++) s[i]+=a[i][r];
+                TreeSet<Integer> t=new TreeSet<>();
+                t.add(0);
+                int sum=0;
+                for(int x:s){
+                    sum+=x;
+                    Integer y=t.ceiling(sum-k);
+                    if(y!=null) ans=Math.max(ans,sum-y);
+                    t.add(sum);
                 }
+                if(ans==k) return k;
             }
         }
         return ans;

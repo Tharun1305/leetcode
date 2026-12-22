@@ -3,9 +3,9 @@ class Solution {
         int[] a=dfs(root);
         return Math.max(a[0],a[1]);
     }
-    private int[] dfs(TreeNode n) {
-        if(n==null) return new int[2];
-        int[] l=dfs(n.left),r=dfs(n.right);
-        return new int[]{n.val+l[1]+r[1],Math.max(l[0],l[1])+Math.max(r[0],r[1])};
+    int[] dfs(TreeNode r) {
+        if(r==null) return new int[2];
+        int[] l=dfs(r.left),q=dfs(r.right);
+        return new int[]{r.val+l[1]+q[1],Math.max(l[0],l[1])+Math.max(q[0],q[1])};
     }
 }

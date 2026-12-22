@@ -1,27 +1,26 @@
 class Solution {
+    List<List<String>> a=new ArrayList<>();
+    List<String> b=new ArrayList<>();
     public List<List<String>> partition(String s) {
-        List<List<String>> ans = new java.util.ArrayList<>();
-        backtrack(s, 0, new java.util.ArrayList<>(), ans);
-        return ans;
+        dfs(s,0);
+        return a;
     }
-
-    private void backtrack(String s, int start, List<String> path, List<List<String>> ans) {
-        if (start == s.length()) {
-            ans.add(new java.util.ArrayList<>(path));
+    void dfs(String s,int i) {
+        if(i==s.length()) {
+            a.add(new ArrayList<>(b));
             return;
         }
-        for (int end = start; end < s.length(); ++end) {
-            if (!isPalindrome(s, start, end)) continue;
-            path.add(s.substring(start, end + 1));
-            backtrack(s, end + 1, path, ans);
-            path.remove(path.size() - 1);
+        for(int j=i;j<s.length();++j) {
+            if(check(s,i,j)) {
+                b.add(s.substring(i,j+1));
+                dfs(s,j+1);
+                b.remove(b.size()-1);
+            }
         }
     }
-
-    private boolean isPalindrome(String s, int l, int r) {
-        while (l < r) {
-            if (s.charAt(l++) != s.charAt(r--)) return false;
-        }
+    boolean check(String s,int l,int r) {
+        while(l<r)
+            if(s.charAt(l++)!=s.charAt(r--)) return false;
         return true;
     }
 }

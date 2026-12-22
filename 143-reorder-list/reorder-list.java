@@ -1,27 +1,26 @@
 class Solution {
     public void reorderList(ListNode head) {
-        if (head == null || head.next == null) return;
-        ListNode slow = head, fast = head;
-        while (fast.next != null && fast.next.next != null) {
-            slow = slow.next;
-            fast = fast.next.next;
+        if(head==null||head.next==null) return;
+        ListNode s=head,f=head;
+        while(f.next!=null&&f.next.next!=null) {
+            s=s.next;
+            f=f.next.next;
         }
-        ListNode curr = slow.next;
-        slow.next = null;
-        ListNode prev = null;
-        while (curr != null) {
-            ListNode next = curr.next;
-            curr.next = prev;
-            prev = curr;
-            curr = next;
+        ListNode p=s.next,prev=null;
+        s.next=null;
+        while(p!=null) {
+            ListNode t=p.next;
+            p.next=prev;
+            prev=p;
+            p=t;
         }
-        ListNode first = head, second = prev;
-        while (second != null) {
-            ListNode next1 = first.next, next2 = second.next;
-            first.next = second;
-            second.next = next1;
-            first = next1;
-            second = next2;
+        ListNode a=head,b=prev;
+        while(b!=null) {
+            ListNode x=a.next,y=b.next;
+            a.next=b;
+            b.next=x;
+            a=x;
+            b=y;
         }
     }
 }

@@ -1,21 +1,20 @@
 class Solution {
     public Node connect(Node root) {
-        if (root == null) return null;
-        Node curr = root;
-        while (curr != null) {
-            Node dummy = new Node(0);
-            Node tail = dummy;
-            for (Node p = curr; p != null; p = p.next) {
-                if (p.left != null) {
-                    tail.next = p.left;
-                    tail = tail.next;
+        Node p=root;
+        while(p!=null) {
+            Node d=new Node(0),t=d;
+            while(p!=null) {
+                if(p.left!=null) {
+                    t.next=p.left;
+                    t=t.next;
                 }
-                if (p.right != null) {
-                    tail.next = p.right;
-                    tail = tail.next;
+                if(p.right!=null) {
+                    t.next=p.right;
+                    t=t.next;
                 }
+                p=p.next;
             }
-            curr = dummy.next;
+            p=d.next;
         }
         return root;
     }

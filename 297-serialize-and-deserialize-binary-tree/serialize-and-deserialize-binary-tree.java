@@ -1,25 +1,20 @@
 public class Codec {
     public String serialize(TreeNode root) {
-        if(root==null) return "N,";
-        return root.val+","+serialize(root.left)+serialize(root.right);
+        if(root==null) return "#";
+        return root.val+","+serialize(root.left)+","+serialize(root.right);
     }
-
-    int i;
 
     public TreeNode deserialize(String data) {
-        String[] a=data.split(",");
-        i=0;
-        return build(a);
+        Queue<String> q=new LinkedList<>(Arrays.asList(data.split(",")));
+        return build(q);
     }
 
-    TreeNode build(String[] a) {
-        if(a[i].equals("N")) {
-            ++i;
-            return null;
-        }
-        TreeNode n=new TreeNode(Integer.parseInt(a[i++]));
-        n.left=build(a);
-        n.right=build(a);
-        return n;
+    private TreeNode build(Queue<String> q) {
+        String s=q.poll();
+        if(s.equals("#")) return null;
+        TreeNode r=new TreeNode(Integer.parseInt(s));
+        r.left=build(q);
+        r.right=build(q);
+        return r;
     }
 }

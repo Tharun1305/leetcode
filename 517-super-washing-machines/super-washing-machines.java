@@ -1,20 +1,15 @@
 class Solution {
     public int findMinMoves(int[] machines) {
-        int total = 0;
-        for (int load : machines) {
-            total += load;
-        }
-        int n = machines.length;
-        if (total % n != 0) {
-            return -1;
-        }
-        int avg = total / n;
-        int ans = 0;
-        int sum = 0;
-        for (int load : machines) {
-            int diff = load - avg;
-            sum += diff;
-            ans = Math.max(ans, Math.max(Math.abs(sum), diff));
+        int n=machines.length,sum=0;
+        for(int x:machines)sum+=x;
+        if(sum%n!=0)return -1;
+        int avg=sum/n,bal=0,ans=0;
+        for(int x:machines){
+            int diff=x-avg;
+            bal+=diff;
+            int absBal=bal<0?-bal:bal;
+            if(absBal>ans)ans=absBal;
+            if(diff>ans)ans=diff;
         }
         return ans;
     }

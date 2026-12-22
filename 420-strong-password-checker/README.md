@@ -6,7 +6,7 @@
 	<li>It does not contain three repeating characters in a row (i.e., <code>&quot;B<u><strong>aaa</strong></u>bb0&quot;</code> is weak, but <code>&quot;B<strong><u>aa</u></strong>b<u><strong>a</strong></u>0&quot;</code> is strong).</li>
 </ul>
 
-<p>Given a string <code>password</code>, return <em>the minimum number of steps required to make <code>password</code> strong. if <code>password</code> is already strong, return <code>0</code>.</em></p>
+<p>Given a string <code>password</code>, return <em>the minimum number of steps required to make <code>password</code> strong. If <code>password</code> is already strong, return <code>0</code>.</em></p>
 
 <p>In one step, you can:</p>
 

@@ -1,17 +1,17 @@
 class Solution {
     public List<List<Integer>> subsetsWithDup(int[] nums) {
-        List<List<Integer>> ans = new ArrayList<>();
         Arrays.sort(nums);
-        dfs(nums, 0, new ArrayList<>(), ans);
-        return ans;
+        List<List<Integer>> a=new ArrayList<>();
+        solve(nums,0,new ArrayList<>(),a);
+        return a;
     }
-    private void dfs(int[] a, int idx, List<Integer> cur, List<List<Integer>> ans) {
-        ans.add(new ArrayList<>(cur));
-        for (int i = idx; i < a.length; ++i) {
-            if (i > idx && a[i] == a[i - 1]) continue;
-            cur.add(a[i]);
-            dfs(a, i + 1, cur, ans);
-            cur.remove(cur.size() - 1);
+    void solve(int[] n,int s,List<Integer> b,List<List<Integer>> a) {
+        a.add(new ArrayList<>(b));
+        for(int i=s;i<n.length;++i) {
+            if(i>s&&n[i]==n[i-1]) continue;
+            b.add(n[i]);
+            solve(n,i+1,b,a);
+            b.remove(b.size()-1);
         }
     }
 }

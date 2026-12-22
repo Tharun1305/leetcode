@@ -1,45 +1,34 @@
-
 class Solution {
-    class Event implements Comparable<Event> {
-        int time;
-        int[] rect;
-
-        Event(int time,int[] rect) {
-            this.time=time;
-            this.rect=rect;
-        }
-
-        public int compareTo(Event e) {
-            if(time!=e.time) return Integer.compare(time,e.time);
-            return Integer.compare(rect[0],e.rect[0]);
-        }
-    }
-
     public boolean isRectangleCover(int[][] rectangles) {
-        PriorityQueue<Event> pq=new PriorityQueue<>();
-        int[] border={Integer.MAX_VALUE,Integer.MIN_VALUE};
-        for(int[] r:rectangles) {
-            pq.offer(new Event(r[0],r));
-            pq.offer(new Event(r[2],r));
-            border[0]=Math.min(border[0],r[1]);
-            border[1]=Math.max(border[1],r[3]);
-        }
-        TreeSet<int[]> set=new TreeSet<>((a,b)->a[3]<=b[1]?-1:b[3]<=a[1]?1:0);
-        int range=0;
-        while(!pq.isEmpty()) {
-            int time=pq.peek().time;
-            while(!pq.isEmpty()&&pq.peek().time==time) {
-                int[] r=pq.poll().rect;
-                if(time==r[2]) {
-                    set.remove(r);
-                    range-=r[3]-r[1];
-                } else {
-                    if(!set.add(r)) return false;
-                    range+=r[3]-r[1];
-                }
+        int x1=Integer.MAX_VALUE,y1=Integer.MAX_VALUE;
+        int x2=Integer.MIN_VALUE,y2=Integer.MIN_VALUE;
+        long area=0;
+        Set<String> s=new HashSet<>();
+
+        for(int[] r:rectangles){
+            x1=Math.min(x1,r[0]);
+            y1=Math.min(y1,r[1]);
+            x2=Math.max(x2,r[2]);
+            y2=Math.max(y2,r[3]);
+
+            area+=(long)(r[2]-r[0])*(r[3]-r[1]);
+
+            String[] p={
+                r[0]+","+r[1],r[0]+","+r[3],
+                r[2]+","+r[1],r[2]+","+r[3]
+            };
+
+            for(String v:p){
+                if(!s.add(v)) s.remove(v);
             }
-            if(!pq.isEmpty()&&range!=border[1]-border[0]) return false;
         }
-        return true;
+
+        long total=(long)(x2-x1)*(y2-y1);
+        if(area!=total||s.size()!=4) return false;
+
+        return s.contains(x1+","+y1)
+            &&s.contains(x1+","+y2)
+            &&s.contains(x2+","+y1)
+            &&s.contains(x2+","+y2);
     }
 }

@@ -1,17 +1,12 @@
 class Solution {
     public int[] singleNumber(int[] nums) {
-        int xor = 0;
-
-        for (int num : nums) xor ^= num;
-
-        int bit = xor & -xor;
-        int a = 0, b = 0;
-
-        for (int num : nums) {
-            if ((num & bit) == 0) a ^= num;
-            else b ^= num;
+        int x=0;
+        for(int n:nums) x^=n;
+        int b=x&-x,a=0,c=0;
+        for(int n:nums){
+            if((n&b)==0) a^=n;
+            else c^=n;
         }
-
-        return new int[]{a, b};
+        return new int[]{a,c};
     }
 }

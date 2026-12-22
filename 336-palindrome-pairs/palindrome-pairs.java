@@ -1,33 +1,27 @@
-
 class Solution {
     public List<List<Integer>> palindromePairs(String[] words) {
-        List<List<Integer>> ans=new ArrayList<>();
-        if(words==null||words.length<2) return ans;
-        Map<String,Integer> map=new HashMap<>();
-        for(int i=0;i<words.length;++i) map.put(words[i],i);
-        for(int i=0;i<words.length;++i) {
-            for(int j=0;j<=words[i].length();++j) {
-                String s1=words[i].substring(0,j);
-                String s2=words[i].substring(j);
-                if(isPalindrome(s1)) {
-                    String rev=new StringBuilder(s2).reverse().toString();
-                    if(map.containsKey(rev)&&map.get(rev)!=i)
-                        ans.add(Arrays.asList(map.get(rev),i));
+        Map<String,Integer> m=new HashMap<>();
+        List<List<Integer>> r=new ArrayList<>();
+        for(int i=0;i<words.length;i++) m.put(words[i],i);
+        for(int i=0;i<words.length;i++){
+            String s=words[i];
+            for(int j=0;j<=s.length();j++){
+                String a=s.substring(0,j),b=s.substring(j);
+                if(isPal(a)){
+                    String t=new StringBuilder(b).reverse().toString();
+                    if(m.containsKey(t)&&m.get(t)!=i) r.add(Arrays.asList(m.get(t),i));
                 }
-                if(isPalindrome(s2)&&s2.length()!=0) {
-                    String rev=new StringBuilder(s1).reverse().toString();
-                    if(map.containsKey(rev)&&map.get(rev)!=i)
-                        ans.add(Arrays.asList(i,map.get(rev)));
+                if(j<s.length()&&isPal(b)){
+                    String t=new StringBuilder(a).reverse().toString();
+                    if(m.containsKey(t)&&m.get(t)!=i) r.add(Arrays.asList(i,m.get(t)));
                 }
             }
         }
-        return ans;
+        return r;
     }
-
-    private boolean isPalindrome(String s) {
-        int l=0,r=s.length()-1;
-        while(l<r)
-            if(s.charAt(l++)!=s.charAt(r--)) return false;
+    boolean isPal(String s){
+        int i=0,j=s.length()-1;
+        while(i<j) if(s.charAt(i++)!=s.charAt(j--)) return false;
         return true;
     }
 }

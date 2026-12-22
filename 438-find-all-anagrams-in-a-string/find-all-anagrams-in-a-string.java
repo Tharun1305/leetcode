@@ -1,29 +1,16 @@
 class Solution {
-    public List<Integer> findAnagrams(String s, String p) {
-        java.util.List<Integer> ans = new java.util.ArrayList<>();
-        int sLen = s.length();
-        int pLen = p.length();
-        if (sLen < pLen) return ans;
-
-        int[] pCount = new int[26];
-        int[] sCount = new int[26];
-        for (int i = 0; i < pLen; ++i) {
-            ++pCount[p.charAt(i) - 'a'];
-            ++sCount[s.charAt(i) - 'a'];
+    public List<Integer> findAnagrams(String s,String p) {
+        int n=s.length(),m=p.length();
+        List<Integer> res=new ArrayList<>();
+        if(n<m)return res;
+        int[] cnt=new int[26];
+        for(int i=0;i<m;++i)++cnt[p.charAt(i)-'a'];
+        int l=0,r=0,rem=m;
+        while(r<n){
+            if(cnt[s.charAt(r++)-'a']-->0)--rem;
+            if(rem==0)res.add(l);
+            if(r-l==m&&cnt[s.charAt(l++)-'a']++>=0)++rem;
         }
-
-        if (java.util.Arrays.equals(pCount, sCount)) {
-            ans.add(0);
-        }
-
-        for (int i = pLen; i < sLen; ++i) {
-            ++sCount[s.charAt(i) - 'a'];
-            --sCount[s.charAt(i - pLen) - 'a'];
-            if (java.util.Arrays.equals(pCount, sCount)) {
-                ans.add(i - pLen + 1);
-            }
-        }
-
-        return ans;
+        return res;
     }
 }

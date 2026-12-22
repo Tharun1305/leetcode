@@ -1,22 +1,12 @@
 class Solution {
     public String shortestPalindrome(String s) {
-        int c=kmp(new StringBuilder(s).reverse().toString(),s);
-        return new StringBuilder(s.substring(c)).reverse().toString()+s;
-    }
-
-    private int kmp(String t,String p) {
-        String s=p+'#'+t;
-        int[] a=new int[s.length()];
-        int i=1,k=0;
-        while(i<s.length()) {
-            if(s.charAt(i)==s.charAt(k)) {
-                a[i++]=++k;
-            } else if(k>0) {
-                k=a[k-1];
-            } else {
-                a[i++]=0;
-            }
+        String t=s+"#"+new StringBuilder(s).reverse();
+        int[] l=new int[t.length()];
+        for(int i=1,j=0;i<t.length();++i){
+            while(j>0&&t.charAt(i)!=t.charAt(j)) j=l[j-1];
+            if(t.charAt(i)==t.charAt(j)) ++j;
+            l[i]=j;
         }
-        return a[s.length()-1];
+        return new StringBuilder(s.substring(l[t.length()-1])).reverse()+s;
     }
 }

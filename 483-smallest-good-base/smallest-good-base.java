@@ -1,31 +1,17 @@
 class Solution {
     public String smallestGoodBase(String n) {
-        long num = Long.parseLong(n);
-        for (int m = (int) (Math.log(num + 1) / Math.log(2)); m >= 2; --m) {
-            long left = 2;
-            long right = (long) Math.pow(num, 1.0 / (m - 1)) + 1;
-            while (left <= right) {
-                long mid = left + (right - left) / 2;
-                long sum = 1;
-                long cur = 1;
-                boolean overflow = false;
-                for (int i = 1; i < m; ++i) {
-                    if (cur > (num - sum) / mid) {
-                        overflow = true;
-                        break;
-                    }
-                    cur *= mid;
-                    sum += cur;
-                }
-                if (overflow || sum > num) {
-                    right = mid - 1;
-                } else if (sum < num) {
-                    left = mid + 1;
-                } else {
-                    return String.valueOf(mid);
-                }
+        long val=Long.parseLong(n);
+        int maxM=63-Long.numberOfLeadingZeros(val);
+        for(int m=maxM;m>=2;--m){
+            long k=(long)Math.pow(val,1.0/m);
+            if(k<2)continue;
+            long sum=1,cur=1;
+            for(int i=0;i<m;++i){
+                cur*=k;
+                sum+=cur;
             }
+            if(sum==val)return Long.toString(k);
         }
-        return String.valueOf(num - 1);
+        return Long.toString(val-1);
     }
 }

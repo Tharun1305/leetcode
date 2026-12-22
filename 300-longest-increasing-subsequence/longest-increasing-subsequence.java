@@ -1,17 +1,17 @@
 class Solution {
     public int lengthOfLIS(int[] nums) {
-        int[] tails = new int[nums.length];
-        int len = 0;
-        for (int num : nums) {
-            int l = 0, r = len;
-            while (l < r) {
-                int mid = l + (r - l) / 2;
-                if (tails[mid] < num) l = mid + 1;
-                else r = mid;
+        int[] a=new int[nums.length];
+        int n=0;
+        for(int x:nums) {
+            int l=0,r=n;
+            while(l<r) {
+                int m=(l+r)/2;
+                if(a[m]<x) l=m+1;
+                else r=m;
             }
-            tails[l] = num;
-            if (l == len) ++len;
+            a[l]=x;
+            if(l==n) ++n;
         }
-        return len;
+        return n;
     }
 }

@@ -1,16 +1,9 @@
-
 class Solution {
-    public boolean isSelfCrossing(int[] x) {
-        int n=x.length;
-        if(n<=3) return false;
-        int i=2;
-        while(i<n&&x[i]>x[i-2]) ++i;
-        if(i>=n) return false;
-        if((i>=4&&x[i]>=x[i-2]-x[i-4])||(i==3&&x[i]==x[i-2])) x[i-1]-=x[i-3];
-        ++i;
-        while(i<n) {
-            if(x[i]>=x[i-2]) return true;
-            ++i;
+    public boolean isSelfCrossing(int[] d) {
+        for(int i=3;i<d.length;i++){
+            if(d[i]>=d[i-2]&&d[i-1]<=d[i-3]) return true;
+            if(i>=4&&d[i-1]==d[i-3]&&d[i]+d[i-4]>=d[i-2]) return true;
+            if(i>=5&&d[i-2]>=d[i-4]&&d[i]+d[i-4]>=d[i-2]&&d[i-1]<=d[i-3]&&d[i-1]+d[i-5]>=d[i-3]) return true;
         }
         return false;
     }

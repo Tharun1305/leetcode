@@ -1,19 +1,26 @@
 class Solution {
     public Node copyRandomList(Node head) {
-        if (head == null) return null;
-        java.util.HashMap<Node, Node> map = new java.util.HashMap<>();
-        Node curr = head;
-        while (curr != null) {
-            map.put(curr, new Node(curr.val));
-            curr = curr.next;
+        if(head==null) return null;
+        Node p=head;
+        while(p!=null) {
+            Node n=new Node(p.val);
+            n.next=p.next;
+            p.next=n;
+            p=n.next;
         }
-        curr = head;
-        while (curr != null) {
-            Node copy = map.get(curr);
-            copy.next = map.get(curr.next);
-            copy.random = map.get(curr.random);
-            curr = curr.next;
+        p=head;
+        while(p!=null) {
+            if(p.random!=null) p.next.random=p.random.next;
+            p=p.next.next;
         }
-        return map.get(head);
+        Node d=new Node(0),t=d;
+        p=head;
+        while(p!=null) {
+            t.next=p.next;
+            t=t.next;
+            p.next=p.next.next;
+            p=p.next;
+        }
+        return d.next;
     }
 }
